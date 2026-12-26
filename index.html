@@ -2,6 +2,7 @@
 <html lang="pt-BR"><head><meta name="theme-color" content="#4338CA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Finanças"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Controle Financeiro</title>
+ 
 <style>
 :root{color-scheme:dark;--bg:#14112b;--pn:#221d44;--pn2:#2b2557;--tx:#f1eeff;--mu:#a29bd0;--ac:#9b6dff;--ok:#4cd07d;--bad:#ff5d6c;--wa:#ffc247;--bd:#3a3370;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f3f0ff;--pn:#fff;--pn2:#e8e2ff;--tx:#1d1740;--mu:#6c64a0;--bd:#d5cdf5}}
@@ -4099,3 +4100,4 @@ const TELA={ent:()=>par()+biRegras('ent').filter(b=>b.k=='atraso').map(b=>lin(b,
 ['ent','desp','cart','prev'].forEach(k=>{const o=VW[k];VW[k]=function(){const x=o.apply(this,arguments);if(window.BIOFF||window.F2OFF)return x;const t=document.createElement('template');t.innerHTML=x;try{const r=t.content.querySelector('.pn-t'),c=r&&r.querySelector('.pn-c1'),tp=c&&c.querySelector('[data-pb]');if(!tp)return x;let al='';if(k=='prev'){const e=c.querySelector('.pd-al');if(e){al=e.outerHTML;e.remove()}}const h=G(TELA[k](al));if(k=='ent'){const e=tp.querySelector('.pn-fl');if(e)e.remove()}if(k=='cart'&&M===CUR&&h)r.classList.add('bi-t');tp.insertAdjacentHTML('afterend',h+(k=='desp'&&(OP||largo())?categ():''));if(k=='prev'&&M===CUR){const e=c.querySelector('[data-pb="c90"]');(e||c.lastElementChild).insertAdjacentHTML('afterend',marcos())}}catch(e){console.error(e);return x}return t.innerHTML}});
 try{render()}catch(e){console.error(e)}})();
 </script></body></html>
+<script src="google-login.js" defer></script>
