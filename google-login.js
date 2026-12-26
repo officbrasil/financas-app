@@ -65,7 +65,10 @@ function iniciar(){
 function entrar(p){
   if(ocupado)return;ocupado=true;ruim=false;aviso='Abrindo '+NOME[p]+'…';pinta();
   iniciar().then(function(){
-    return sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname+'?teste-google=1'}});
+    var o={redirectTo:location.origin+location.pathname+'?teste-google=1'};
+    /* Sempre a tela "Escolha uma conta" do Google, com "Usar outra conta"; sem isto ele segue com a última usada. */
+    if(p==='google')o.queryParams={prompt:'select_account'};
+    return sb.auth.signInWithOAuth({provider:p,options:o});
   }).then(function(r){if(r&&r.error)throw r.error}).catch(function(e){
     ruim=true;if(sb)aviso=textoErro('',e&&e.message);
   }).then(function(){ocupado=false;pinta()});
