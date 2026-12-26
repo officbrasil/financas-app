@@ -151,3 +151,34 @@ setInterval(aplicar,900);
   aplicar();
   setInterval(aplicar,700);
 })();
+/* Correcao de rotulo: o texto do botao fica num elemento interno;
+   substitui esse texto (sem duplicar) e esconde Sair sem sessao. */
+(function(){
+  function corrigir(){
+    var wrap=document.getElementById('g-wrap');
+    if(!wrap)return;
+    var entrar=wrap.dataset.modo==='entrar';
+    [['g-login','Google'],['gh-login','GitHub']].forEach(function(par){
+      var b=document.getElementById(par[0]);
+      if(!b)return;
+      var texto=(entrar?'Entrar com ':'Criar conta com ')+par[1];
+      [].slice.call(b.childNodes).forEach(function(no){
+        if(no.nodeType===3&&no.nodeValue.trim())no.nodeValue='';
+      });
+      var internos=b.querySelectorAll('span');
+      for(var i=0;i<internos.length;i++){
+        if(/Continuar|Criar conta|Entrar com/.test(internos[i].textContent)){
+          if(internos[i].textContent.trim()!==texto)internos[i].textContent=texto;
+          return;
+        }
+      }
+      var s=document.createElement('span');s.textContent=texto;b.appendChild(s);
+    });
+    var status=document.getElementById('g-status');
+    var sair=document.getElementById('g-sair');
+    if(sair)sair.style.display=(status&&status.textContent.trim())?'':'none';
+  }
+  corrigir();
+  setInterval(corrigir,250);
+  if(window.MutationObserver)new MutationObserver(corrigir).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
