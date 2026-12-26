@@ -77,3 +77,77 @@ setInterval(aplicar,900);
 })();
 
 })();
+
+/* Primeiro acesso: criar conta (Google/GitHub) como acao principal.
+   Acessos seguintes: entrar com a mesma conta, pela opcao secundaria.
+   Nao altera a autenticacao nem o acesso local existente. */
+(function(){
+  function rotulo(botao,texto){
+    if(!botao)return;
+    for(var i=0;i<botao.childNodes.length;i++){
+      var no=botao.childNodes[i];
+      if(no.nodeType===3&&no.nodeValue.trim()){no.nodeValue=' '+texto;return;}
+    }
+    botao.appendChild(document.createTextNode(' '+texto));
+  }
+  function aplicar(){
+    var wrap=document.getElementById('g-wrap');
+    if(!wrap)return;
+    var titulos=[].slice.call(document.querySelectorAll('h1,h2,h3'));
+    var h=null;
+    for(var i=0;i<titulos.length;i++){
+      if(/Crie seu acesso|Entrar no Controle|Crie sua conta|Entre na sua conta/.test(titulos[i].textContent)){h=titulos[i];break;}
+    }
+    if(!h||!h.parentElement)return;
+    var card=h.parentElement;
+    var sub=h.nextElementSibling&&h.nextElementSibling.tagName==='P'?h.nextElementSibling:null;
+    if(!wrap.dataset.modo)wrap.dataset.modo='criar';
+    var entrar=wrap.dataset.modo==='entrar';
+    /* Botoes sociais logo abaixo do titulo: sao a acao principal da tela. */
+    var referencia=sub?sub.nextSibling:h.nextSibling;
+    if(wrap.parentElement!==card||wrap.previousElementSibling!==(sub||h))card.insertBefore(wrap,referencia);
+    wrap.style.marginTop='18px';
+    wrap.style.marginBottom='4px';
+    var divisor=wrap.firstElementChild;
+    if(divisor){
+      divisor.style.cssText='display:flex;align-items:center;gap:10px;color:#6b7280;font-size:13px;margin-bottom:12px';
+      divisor.innerHTML='<span style="flex:1;height:1px;background:#e5e7eb"></span><span>'+(entrar?'Quem j\u00e1 tem conta':'Primeiro acesso')+'</span><span style="flex:1;height:1px;background:#e5e7eb"></span>';
+    }
+    var google=document.getElementById('g-login');
+    var github=document.getElementById('gh-login');
+    [google,github].forEach(function(b){
+      if(!b)return;
+      b.style.height='52px';b.style.fontWeight='600';b.style.fontSize='16px';
+      b.style.boxShadow='0 1px 3px rgba(15,23,42,.12)';b.style.cursor='pointer';
+    });
+    rotulo(google,entrar?'Entrar com Google':'Criar conta com Google');
+    rotulo(github,entrar?'Entrar com GitHub':'Criar conta com GitHub');
+    h.textContent=entrar?'Entre na sua conta':'Crie sua conta';
+    if(sub)sub.textContent=entrar
+      ?'J\u00e1 criou sua conta? Entre com o mesmo Google ou GitHub usado no primeiro acesso.'
+      :'Primeiro acesso? Crie sua conta com Google ou GitHub. Nos pr\u00f3ximos acessos, \u00e9 s\u00f3 entrar com a mesma conta.';
+    var alternar=document.getElementById('g-alternar');
+    if(!alternar){
+      alternar=document.createElement('button');
+      alternar.id='g-alternar';alternar.type='button';
+      alternar.style.cssText='display:block;margin:12px auto 2px;padding:6px 10px;background:none;border:none;color:#2563eb;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px';
+      var status=document.getElementById('g-status');
+      if(status)wrap.insertBefore(alternar,status);else wrap.appendChild(alternar);
+      alternar.addEventListener('click',function(){
+        wrap.dataset.modo=wrap.dataset.modo==='entrar'?'criar':'entrar';
+        aplicar();
+      });
+    }
+    alternar.textContent=entrar?'Ainda n\u00e3o tenho conta \u2014 Criar conta':'J\u00e1 tenho conta \u2014 Entrar';
+    /* Acesso local continua disponivel, abaixo e sem duplicar botoes. */
+    if(!document.getElementById('g-local')){
+      var local=document.createElement('div');
+      local.id='g-local';
+      local.style.cssText='display:flex;align-items:center;gap:10px;color:#6b7280;font-size:13px;margin:16px 0 4px;font-family:system-ui,sans-serif';
+      local.innerHTML='<span style="flex:1;height:1px;background:#e5e7eb"></span><span>ou use o acesso local neste aparelho</span><span style="flex:1;height:1px;background:#e5e7eb"></span>';
+      card.insertBefore(local,wrap.nextSibling);
+    }
+  }
+  aplicar();
+  setInterval(aplicar,700);
+})();
