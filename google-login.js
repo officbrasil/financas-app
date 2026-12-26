@@ -1,4 +1,5 @@
 (function(){
+  (function(){
 function montar(){
 var h=[].slice.call(document.querySelectorAll('h1,h2,h3')).filter(function(x){return /Crie seu acesso|Planilha bloqueada/.test(x.textContent)})[0];
 var card=h?h.parentElement:null;
