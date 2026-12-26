@@ -21,7 +21,7 @@ card.appendChild(wrap);
 return true;
 }
 var tentativas=0;
-var timer=setInterval(function(){if(montar()||++tentativas>50)clearInterval(timer)},200);
+setInterval(montar,900);
 var s=document.createElement('script');
 s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 s.onload=async function(){
