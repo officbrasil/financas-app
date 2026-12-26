@@ -1,7 +1,7 @@
 (function(){
-  (function(){
 function montar(){
-var card=document.querySelector('#lk .c')||document.getElementById('lk');
+var h=[].slice.call(document.querySelectorAll('h1,h2,h3')).filter(function(x){return /Crie seu acesso|Planilha bloqueada/.test(x.textContent)})[0];
+var card=h?h.parentElement:null;
 if(!card||document.getElementById('g-wrap'))return !!card;
 var botoes=card.querySelectorAll('button');
 for(var i=0;i<botoes.length;i++){if(botoes[i].textContent.indexOf('Conectar ao GitHub')>=0)botoes[i].style.display='none'}
@@ -47,9 +47,8 @@ st.textContent=sel.error?sel.error.message:'Teste fictício OK · RLS: '+sel.dat
 };
 document.head.appendChild(s);
 })();
-
 (function(){
-var bancos=[['nubank','nubank.com.br'],['itaú','itau.com.br'],['itau','itau.com.br'],['bradesco','bradesco.com.br'],['santander','santander.com.br'],['banco do brasil','bb.com.br'],['caixa','caixa.gov.br'],['inter','bancointer.com.br'],['c6 bank','c6bank.com.br'],['c6','c6bank.com.br'],['picpay','picpay.com'],['mercado pago','mercadopago.com.br'],['pagbank','pagbank.com.br'],['pagseguro','pagseguro.uol.com.br'],['neon','neon.com.br'],['banco next','next.me'],['original','original.com.br'],['safra','safra.com.br'],['sicoob','sicoob.com.br'],['sicredi','sicredi.com.br'],['xp investimentos','xpi.com.br'],['btg','btgpactual.com'],['stone','stone.com.br'],['infinitepay','infinitepay.io'],['will bank','willbank.com.br'],['banco pan','bancopan.com.br'],['banrisul','banrisul.com.br'],['banco bv','bv.com.br'],['daycoval','daycoval.com.br'],['ame digital','amedigital.com'],['recargapay','recargapay.com.br'],['99pay','99app.com'],['elo','elo.com.br'],['visa','visa.com.br'],['mastercard','mastercard.com.br']];
+var bancos=[['nubank','nubank.com.br'],['itau','itau.com.br'],['bradesco','bradesco.com.br'],['santander','santander.com.br'],['banco do brasil','bb.com.br'],['caixa economica','caixa.gov.br'],['banco inter','bancointer.com.br'],['c6 bank','c6bank.com.br'],['picpay','picpay.com'],['mercado pago','mercadopago.com.br'],['pagbank','pagbank.com.br'],['pagseguro','pagseguro.uol.com.br'],['neon','neon.com.br'],['banco next','next.me'],['banco original','original.com.br'],['safra','safra.com.br'],['sicoob','sicoob.com.br'],['sicredi','sicredi.com.br'],['xp investimentos','xpi.com.br'],['btg','btgpactual.com'],['stone','stone.com.br'],['infinitepay','infinitepay.io'],['will bank','willbank.com.br'],['banco pan','bancopan.com.br'],['banrisul','banrisul.com.br'],['banco bv','bv.com.br'],['daycoval','daycoval.com.br'],['ame digital','amedigital.com'],['recargapay','recargapay.com.br'],['99pay','99app.com'],['visa','visa.com.br'],['mastercard','mastercard.com.br']];
 function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function aplicar(){
 var els=document.querySelectorAll('h1,h2,h3,h4,strong,b,span,div,td,li');
@@ -60,7 +59,7 @@ var txt=(el.textContent||'').trim();
 if(txt.length<3||txt.length>42)continue;
 var n=norm(txt);
 for(var j=0;j<bancos.length;j++){
-if(n.indexOf(norm(bancos[j][0]))>=0){
+if(n.indexOf(bancos[j][0])>=0){
 el.dataset.bancoLogo='1';
 var img=document.createElement('img');
 img.src='https://www.google.com/s2/favicons?domain='+bancos[j][1]+'&sz=128';
