@@ -1,4 +1,5 @@
 (function(){
+  (function(){
 function montar(){
 var card=document.querySelector('#lk .c')||document.getElementById('lk');
 if(!card||document.getElementById('g-wrap'))return !!card;
