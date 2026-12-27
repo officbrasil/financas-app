@@ -1020,8 +1020,9 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 .f8-sk.f8-grade::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 14px)}
 .f8-sk.f8-corte::after{background:linear-gradient(115deg,transparent 0 62%,rgba(0,0,0,.24) 62% 78%,transparent 78%)}
 .f8-sk.f8-linhas::after{background:repeating-linear-gradient(115deg,rgba(0,0,0,.2) 0 2px,transparent 2px 12px)}
-#ct{margin:10px 0 4px}#ct>label,.ct-t{display:block;font-size:14px;font-weight:600;margin-bottom:6px}#ct-q{width:100%;min-height:44px;font-size:16px;box-sizing:border-box}#ct-n{font-size:13px;margin:6px 0}.ct-l{max-height:248px;overflow:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--bd);border-radius:14px;margin-bottom:8px}.ct-l button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:48px;padding:8px 14px;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}.ct-l button:last-child{border-bottom:0}.ct-l button b{font-weight:600}.ct-l small,.ct-ok small{display:block;font-size:12.5px;opacity:.78}.ct-l button[aria-pressed=true],.ct-l button:hover{background:var(--pn2)}.ct-l button:focus-visible{outline:2px solid var(--tx);outline-offset:-3px}.ct-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:14px}.ct-ok .b{min-height:44px;flex:none}.ct-f{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--tx);text-decoration:underline}
+#ct{margin:10px 0 4px}#ct>label,.ct-t{display:block;font-size:14px;font-weight:600;margin-bottom:6px}#ct-q{width:100%;min-height:44px;font-size:16px;box-sizing:border-box}#ct-n{font-size:13px;margin:6px 0}.ct-l{max-height:248px;overflow:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--bd);border-radius:14px;margin-bottom:8px}.ct-l button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 14px;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}.ct-l button:last-child{border-bottom:0}.ct-l button b{font-weight:600}.ct-l small,.ct-ok small{display:block;font-size:12.5px;opacity:.78}.ct-l button[aria-pressed=true],.ct-l button:hover{background:var(--pn2)}.ct-l button:focus-visible{outline:2px solid var(--tx);outline-offset:-3px}.ct-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:14px}.ct-ok .b{min-height:44px;flex:none}.ct-f{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--tx);text-decoration:underline}
 .cc-card.f8-sk .cc-n{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:1.2;overflow-wrap:anywhere}
+.ic .ct-g{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.ic[data-i]{overflow:hidden;padding:0}.ct-m{width:56px;flex:none;display:flex;justify-content:center}.ct-m .ct-a{max-width:56px;max-height:44px;border-radius:4px}.ct-m .ic{margin:0}.cc-top .ct-a{width:124px;max-height:112px;object-fit:contain;flex:none;border-radius:8px;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 3px 6px rgba(0,0,0,.35))}.cc-top .ct-a.v{width:auto;height:124px;max-height:124px;border-radius:7px}.cc-card.ct-c .cc-top{flex-wrap:wrap;gap:12px}.cc-card.ct-c .cc-n{flex:1 1 90px}.cc-card.ct-c .cc-st{margin-left:auto}
 .ic.f8-lg{width:38px!important;height:38px!important;border-radius:11px!important;font-size:16px!important;flex:none;margin:0!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}
 .f8-id{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;font-weight:600;color:#F6F2EA;font-variant-numeric:tabular-nums}
 #f8pv{margin:12px 0 4px}#f8pv .cc-card{min-height:128px;justify-content:space-between}
@@ -1662,7 +1663,7 @@ const sumF=(l,t)=>l.filter(i=>i.type==t&&nat(i)=='fluxo').reduce((s,i)=>s+vEf(i)
 const invM=(i,c)=>i.fat?i.fat:cicloM(i.d,c,i.id);
 const inv=(c,m)=>MMEM.q('v'+c.id+'|'+m,()=>itR(nm(m,-1)).concat(itR(m)).filter(i=>i.card==c.id&&i.type=='out'&&invM(i,c)==m),MMEM.L);
 const accT=()=>S.acc.reduce((s,a)=>s+a.b,0),astT=()=>S.ast.reduce((s,a)=>s+a.v,0);
-const BK=[['nu','#820ad1','Nu'],['santander','#ec0000','S'],['ita','#ff7a00','it'],['caixa','#0a6fd0','C'],['dinheiro','#2e9e5b','$']],ico=(n,em)=>{if(!em&&window.f8Img){const h=f8Img(n);if(h)return h}if(em)return'<span class="ic" style="background:var(--pn2);font-size:16px;line-height:1">'+em+'</span>';const k=String(n||'').toLowerCase(),b=BANKS.find(x=>k==x[0]||k.includes(x[5]));return b?'<span class="ic" style="background:'+b[2]+';color:'+b[3]+'">'+b[4]+'</span>':(String(n||'').trim()?'<span class="ic" style="background:'+hcol(n)+';color:#fff">'+ini(n)+'</span>':'')},bk=i=>{const n=(S.cards.find(c=>c.id==i.card)||S.acc.find(a=>a.id==i.acc)||{}).n;return n?ico(n)+esc(n):'—'};
+const BK=[['nu','#820ad1','Nu'],['santander','#ec0000','S'],['ita','#ff7a00','it'],['caixa','#0a6fd0','C'],['dinheiro','#2e9e5b','$']],ico=(n,em)=>{if(!em&&window.f8Img){const h=f8Img(n);if(h)return h}if(em)return'<span class="ic" style="background:var(--pn2);font-size:16px;line-height:1">'+em+'</span>';const k=String(n||'').toLowerCase(),b=BANKS.find(x=>k==x[0]||k.includes(x[5]));return b?'<span class="ic" style="background:'+b[2]+';color:'+b[3]+'"'+(CTG.has(b[0])?' data-i="'+esc(b[4])+'"><img class="ct-g" alt="" src="cartoes/logo-'+b[0]+'.webp" onerror="ctSem(this)">':'>'+b[4])+'</span>':(String(n||'').trim()?'<span class="ic" style="background:'+hcol(n)+';color:#fff">'+ini(n)+'</span>':'')},bk=i=>{const n=(S.cards.find(c=>c.id==i.card)||S.acc.find(a=>a.id==i.acc)||{}).n;return n?ico(n)+esc(n):'—'};
 /* total que não divide em centavos: a última parcela leva a sobra (100 em 3x = 33,33 + 33,33 + 33,34). Só compras novas guardam isto. */const pvT=(t,n)=>{const c=Math.round(t*100),b=Math.floor(c/n);if(!(n>1)||c%n==0)return{};const a=Array(n).fill(b/100);a[n-1]=(c-b*(n-1))/100;return{vals:a}};
 const pv=(p,k)=>p.vals&&p.vals[k]!=null?p.vals[k]:(p.base??p.tot/p.n)*Math.pow(1+(p.ipca||0)/100,Math.floor(k/12)),rest=(p,k)=>{let t=0;for(let i=Math.max(0,k);i<p.n;i++)t+=pv(p,i);return t};
 /* Bloco 5: quantas parcelas já entraram em fatura até o mês m (parcelado no cartão segue a fatura; sem cartão, o mês da compra). Mesma contagem do rótulo 'k/n na fatura'. */
@@ -1739,7 +1740,7 @@ document.body.insertAdjacentHTML('beforeend','<datalist id="bkl">'+BANKS.filter(
 /* ---------- catálogo de cartões por banco (27/12/2026) ----------
    Só nomes lidos em fonte oficial do banco; a fonte de cada modelo está em CTF e em docs/cartoes-fontes.md.
    Linha: nome|bandeira(s)|fonte|L (L = legado: a própria fonte diz que não é mais vendido).
-   Bandeiras: V Visa, M Mastercard, E Elo, A American Express; vazio = a fonte não informa. Não há foto oficial utilizável: o cartão usa selo com inicial e cor. */
+   Bandeiras: V Visa, M Mastercard, E Elo, A American Express; vazio = a fonte não informa. Imagens: ver CTG e CTA. */
 const CTF={st:['Tabela de tarifas, ago/2026','https://cms.santander.com.br/sites/WPS/documentos/arq-tarifas-e-pacotes-pessoa-fisica-conheca-lista-2026/26-08-06_193808_tabeladeservicos_agosto.pdf'],ss:['Tabela de tarifas Select, set/2026','https://cms.santander.com.br/sites/WPS/documentos/arq-tarifas-e-pacotes-pessoa-fisica-conheca-SELECT-26-pdf/26-09-30_172021_29-09-2026_tt_select_01_1.pdf'],sd:['Cartões que não são mais vendidos','https://cms.santander.com.br/sites/WPS/documentos/arq-tarifas-pacotes-pf-anuidade-produtos-descontinuados-venda/20-08-03_124848_descontinuados.pdf'],sp:['Cartões descontinuados','https://www.santander.com.br/cartoes-descontinuados'],
 bt:['Tabela de tarifas, out/2026','https://www.bb.com.br/docs/pub/trf/tarifasPF.pdf'],bj:['Tabela de tarifas de empresas, out/2026','https://www.bb.com.br/docs/pub/trf/tarifasPJ.pdf'],
 rt:['Tabela de tarifas, fev/2025','https://assets.bradesco/content/dam/portal-bradesco/assets/prime/pdf/servicos_diferenciados.pdf'],rc:['Página de cartões','https://banco.bradesco/html/classic/produtos-servicos/cartoes/credito.shtm'],rp:['Página de cartões Prime','https://banco.bradesco/html/prime/produtos-servicos/cartoes/credito.shtm'],
@@ -2175,6 +2176,68 @@ Nagem Gold|V|bd
 C&A|VME|bz|L`};
 const CTB={V:'Visa',M:'Mastercard',E:'Elo',A:'American Express'},ctN=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const CTL=Object.entries(CTR).flatMap(([b,t])=>t.split('\n').map(l=>{const [n,br,f,g]=l.split('|');return{id:b+':'+ctN(n).replace(/\+/g,' mais ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),b,n,br:[...br].map(x=>CTB[x]),f,l:g=='L'}}));
+/* imagens oficiais guardadas em cartoes/ (origem de cada uma em docs/cartoes-fontes.md): logo por banco e arte por modelo. Sem arquivo, fica o selo com inicial e cor */
+const CTG=new Set('99pay ailos amazon bb bmg bradesco brb btg bv c6 carrefour cresol daycoval digio genial inter itau mercantil modal mp neon next nubank pagbank pan picpay porto realize rico safra santander sicoob sicredi sofisa stone unicred xp'.split(' ')),CTA=Object.fromEntries(`ailos-black|v ailos:ailos-black
+ailos-classico|v ailos:ailos-classico
+ailos-gold|v ailos:ailos-gold
+ailos-platinum|v ailos:ailos-platinum
+bradesco-amex-gold bradesco:american-express-gold-card
+bradesco-amex-green bradesco:american-express-green
+bradesco-disney bradesco:bradesco-disney-infinite-magia
+bradesco-elo-mais bradesco:bradesco-elo-mais
+bradesco-grafite bradesco:bradesco-elo-grafite
+bradesco-horizon bradesco:bradesco-horizon-visa-infinite
+bradesco-marriott bradesco:bradesco-marriott-bonvoy-visa-infinite
+bradesco-mc-black bradesco:bradesco-mastercard-black
+bradesco-nanquim bradesco:bradesco-elo-nanquim
+bradesco-neo bradesco:bradesco-neo-platinum
+bradesco-platinum bradesco:bradesco-visa-platinum
+bradesco-platinum-card bradesco:american-express-the-platinum-card
+bradesco-prime-grafite bradesco:bradesco-prime-elo-grafite
+bradesco-prime-infinite bradesco:bradesco-prime-visa-infinite
+bradesco-prime-nanquim bradesco:bradesco-prime-elo-nanquim
+bradesco-prime-signature bradesco:bradesco-prime-visa-signature
+bradesco-signature bradesco:bradesco-visa-signature
+bradesco-starwars bradesco:bradesco-disney-signature-star-wars
+bradesco-united bradesco:bradesco-united-mileageplus-visa-infinite
+c6-black|v c6:c6-black
+c6-carbon|v c6:c6-carbon
+c6-graphene|v c6:c6-graphene
+c6-mastercard|v c6:c6-mastercard
+c6-platinum|v c6:c6-platinum
+cresol-black|v cresol:cresol-black
+cresol-classico|v cresol:cresol-classic
+cresol-gold|v cresol:cresol-gold
+cresol-platinum|v cresol:cresol-platinum
+inter-gold inter:inter-gold
+inter-platinum inter:inter-platinum
+inter-prime inter:inter-prime
+inter-win inter:inter-win
+mp|v mp:mercado-pago-visa-gold
+nubank-croma nubank:nubank-croma-platinum
+nubank-empresas|v nubank:nu-empresas
+nubank-roxo nubank:nubank-gold nubank:nubank-platinum
+nubank-uv nubank:nubank-ultravioleta-black
+pagbank-pre|v pagbank:pagbank-pre-pago
+pagbank|v pagbank:cartao-pagbank
+safra-card-gold safra:safra-card-visa-gold
+safra-card-mc-platinum safra:safra-card-mastercard-platinum
+safra-card-platinum safra:safra-card-visa-platinum
+safra-classic safra:safra-visa-classic
+safra-infinite safra:safra-visa-infinite
+safra-investor safra:safra-investor-visa-infinite
+safra-one safra:safra-one-visa-gold
+safra-platinum safra:safra-visa-platinum
+santander-elite santander:santander-elite-pontos santander:santander-elite-cashback
+santander-sx|v santander:santander-sx
+santander-unique santander:santander-unique-pontos santander:santander-unique-cashback
+sicredi-black|v sicredi:sicredi-mastercard-black
+sicredi-gold sicredi:sicredi-gold
+sicredi-infinite|v sicredi:sicredi-visa-infinite
+sicredi-internacional sicredi:sicredi-internacional
+sicredi-platinum sicredi:sicredi-platinum`.split('\n').flatMap(l=>{const [a,...m]=l.split(' ');return m.map(x=>[x,a.split('|')])}));
+window.ctArte=(m,z)=>{const a=m&&CTA[m.id];return a?'<img class="ct-a'+(a[1]?' v':'')+'" alt=""'+(z?' loading="lazy"':'')+' src="cartoes/'+a[0]+'.webp" onerror="ctSem(this)">':''};
+window.ctSem=i=>{const s=i.closest('.ic');if(s&&s.dataset.i){s.textContent=s.dataset.i;return}const k=i.closest('.cc-card');i.remove();if(k&&k._c)k._p(k._c,1)};
 window.ctDe=c=>c&&c.mod&&CTL.find(m=>m.id==c.mod)||null;
 /* um cartão = um nome: o que já está escrito no nome (banco, tipo ou bandeira) não se repete */
 const ctTem=(n,b)=>{const k=' '+ctN(n).replace(/[^a-z0-9]+/g,' ')+' ';return[b[1],b[5]].some(x=>{const y=ctN(x).replace(/[^a-z0-9]+/g,' ').trim();return y&&k.includes(' '+y+(y.length>4?'':' '))})};
@@ -3597,8 +3660,8 @@ const small=(f,z)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new I
 window.f8Up=async inp=>{const f=inp.files&&inp.files[0],k=keyOf(fk());if(!f)return;if(!k){toast('Escolha o banco antes da imagem.');return}try{const o=ls('finBancoImg',{});o[k]=await small(f,128);put('finBancoImg',o)}catch(e){toast('Não consegui ler essa imagem.')}inp.value='';f8Prev()};
 window.f8Rm=()=>{const o=ls('finBancoImg',{});delete o[keyOf(fk())];put('finBancoImg',o);f8Prev()};
 /* cartão visual: usado na aba Cartões e na prévia do cadastro */
-const paint=(card,c)=>{const s=skin(c.bank||c.n);card.classList.remove('f8-arco','f8-onda','f8-grade','f8-corte','f8-linhas');card.classList.toggle('f8-sk',!!s);card.classList.toggle('f8-dk',!!(s&&s.dk));card.classList.toggle('f8-ac',!!(s&&s.ac));if(s){card.style.setProperty('--f8i',s.i);card.style.setProperty('--f8x',s.ac||'transparent');card.style.setProperty('--f8a',s.a);card.style.setProperty('--f8b',s.b);card.classList.add('f8-'+s.tx)}
- const ch=card.querySelector('.cc-chip');if(ch&&(s||safe(ls('finBancoImg',{})[keyOf(c.bank||c.n)]))){const t=D.createElement('span');t.innerHTML=seal(c);const e=t.firstElementChild;e.classList.add('f8-lg');ch.replaceWith(e)}
+const paint=(card,c,sem)=>{card._c=c;card._p=(x,y)=>paint(card,x,y);const ar=sem||safe(ls('finBancoImg',{})[keyOf(c.bank||c.n)])?'':ctArte(ctDe(c)),s=skin(c.bank||c.n);card.classList.remove('f8-arco','f8-onda','f8-grade','f8-corte','f8-linhas');card.classList.toggle('f8-sk',!!s);card.classList.toggle('f8-dk',!!(s&&s.dk));card.classList.toggle('f8-ac',!!(s&&s.ac));if(s){card.style.setProperty('--f8i',s.i);card.style.setProperty('--f8x',s.ac||'transparent');card.style.setProperty('--f8a',s.a);card.style.setProperty('--f8b',s.b);card.classList.add('f8-'+s.tx)}
+ card.classList.toggle('ct-c',!!ar);let ch=card.querySelector('.cc-chip');if(sem&&!ch&&!card.querySelector('.cc-top .ic')){ch=D.createElement('span');card.querySelector('.cc-top').prepend(ch)}if(ar&&ch)ch.outerHTML=ar;else if(ch&&(s||safe(ls('finBancoImg',{})[keyOf(c.bank||c.n)]))){const t=D.createElement('span');t.innerHTML=seal(c);const e=t.firstElementChild;e.classList.add('f8-lg');ch.replaceWith(e)}
  let l=card.querySelector('.f8-id');const f=fin(c),tx=ctInfo(c).map(x=>'<span>'+esc(x)+'</span>').join('')+(f?'<span aria-label="final '+f+'">•••• '+f+'</span>':'');if(tx&&!l){l=D.createElement('div');l.className='f8-id';card.querySelector('.cc-top').after(l)}if(l)l.innerHTML=tx};
 window.f8Prev=()=>{if(window.ctTroca)ctTroca();const h=$('f8pv');const rm=$('f8rm');if(rm)rm.hidden=!ls('finBancoImg',{})[keyOf(fk())];if(!h)return;const F=$('fm').elements,c={bank:F.bank.value,mod:F.mod?F.mod.value:'',n:F.n.value||'Meu cartão',brand:F.brand.value,fin4:fin4(F.fin4.value)};h.innerHTML='<div class="cc-card"><div class="cc-top"><span class="cc-chip"></span><span class="cc-n">'+esc(c.n)+'</span></div><div class="cc-meta"><span>Fecha dia <b>'+esc(F.close.value||'—')+'</b></span><span>Vence dia <b>'+esc(F.due.value||'—')+'</b></span></div></div>';paint(h.firstElementChild,c)};
 /* tipo do cartão: busca no catálogo oficial. Só identifica o cartão; não mexe em valor, fatura, data, limite ou conta */
@@ -3612,7 +3675,7 @@ window.ctPinta=ab=>{const h=$('ct'),m=ctDe({mod:ctF().mod.value}),b=BANKS.find(x
  $('ct-q').oninput=e=>{e.stopPropagation();ctLista()};$('ct-q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();const x=document.querySelector('#ct-l button');if(x&&$('ct-q').value.trim())x.click()}};ctLista();if(ab)$('ct-q').focus()};
 const ctLista=()=>{const q=ctN($('ct-q').value).split(/\s+/).filter(Boolean),tem=CTL.some(x=>x.b==ctBk),l=CTL.filter(m=>(tem?m.b==ctBk:q.length)&&q.every(w=>(ctN(m.n+' '+m.br.join(' ')+' '+BANKS.find(b=>b[0]==m.b)[1])+(m.l?' legado':'')).includes(w))),a=ctF().mod.value;
  $('ct-n').textContent=!tem&&!q.length?(ctBk&&ctBk!='other'?'Ainda não há lista oficial conferida deste banco. Escreva o nome abaixo.':'Escolha o banco acima ou busque pelo nome do cartão.'):l.length?l.length+(l.length==1?' tipo':' tipos'):'Nenhum tipo com esse nome. Você pode escrever o nome abaixo.';
- $('ct-l').innerHTML=l.map(m=>'<button type="button" aria-pressed="'+(m.id==a)+'" onclick="ctPoe(\''+m.id+'\')"><b>'+esc(m.n)+'</b>'+(ctSub(m)?'<small>'+esc(ctSub(m))+'</small>':'')+'</button>').join('');$('ct-l').hidden=!l.length};
+ $('ct-l').innerHTML=l.map(m=>'<button type="button" aria-pressed="'+(m.id==a)+'" onclick="ctPoe(\''+m.id+'\')"><span class="ct-m">'+(ctArte(m,1)||ico(m.b))+'</span><span><b>'+esc(m.n)+'</b>'+(ctSub(m)?'<small>'+esc(ctSub(m))+'</small>':'')+'</span></button>').join('');$('ct-l').hidden=!l.length};
 window.ctPoe=id=>{const F=ctF(),m=ctDe({mod:id});F.mod.value=m?m.id:'';if(m){if(F.bank.value!=m.b){const b=BANKS.find(x=>x[0]==m.b),au=ctAuto(F.n.value);if(F.bkn){F.bkn.value=b[1];if(!au)F.n.dataset.auto='';bkPick(F.bkn)}F.bank.value=m.b}ctBk=m.b;
   if(ctAuto(F.n.value)){F.n.value=m.n;F.n.dataset.auto='1'}
   if(m.br.length==1)F.brand.value=m.br[0];else if(m.br.length&&F.brand.value&&!m.br.includes(F.brand.value))F.brand.value=''}ctPinta();f8Prev()};
