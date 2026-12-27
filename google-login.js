@@ -104,7 +104,8 @@ function monta(){
   if(!el('lku')||el('g-wrap'))return;
   estilo();
   var local=temLocal(),h=card.querySelector('h3'),sub=h&&h.nextElementSibling;
-  if(modo===null||local)modo=local?'entrar':'criar';
+  if(modo===null||S.lock)modo=S.lock?'entrar':'criar';
+  if(window.AC_AVISO){aviso=window.AC_AVISO;ruim=false;window.AC_AVISO=''}
   var w=document.createElement('div');w.id='g-wrap';
   w.innerHTML='<div id="g-fora">'+(local?linha('ou entre na sua conta'):'')
    +'<button id="g-login" class="g-b" type="button">'+IC.google+'<span></span></button>'
@@ -130,7 +131,7 @@ function monta(){
   pinta();
 }
 /* Com a conta conectada e sem acesso local, o próximo passo é sempre criar o acesso do aparelho. */
-function formCriar(){return !!usuario||modo==='criar'}
+function formCriar(){return S.lock?!usuario&&modo==='criar':!!usuario||modo==='criar'}
 function entraLocal(){
   if(S.lock)return unlock();
   var e=el('lke');e.className='bad';e.textContent='Este aparelho ainda não tem acesso local. Toque em “Criar conta” ou em “Restaurar backup”.';
@@ -147,11 +148,11 @@ function pinta(){
   if(local)return;
   var cria=formCriar(),h=card.querySelector('h3'),p2=el('lkp2');
   h.textContent=con?'Conta conectada':entra?'Entre na sua conta':'Crie sua conta';
-  h.nextElementSibling.textContent=con?'Falta só um passo: crie o acesso deste aparelho para abrir a planilha.'
+  h.nextElementSibling.textContent=con?(S.lock?'Entre com o usuário e a senha deste aparelho para continuar.':'Falta só um passo: crie o acesso deste aparelho para abrir a planilha.')
     :entra?'Entre com o mesmo Google ou GitHub usado no primeiro acesso.'
     :'Primeiro acesso? Crie sua conta com Google ou GitHub. Nos próximos acessos, é só entrar com a mesma conta.';
   el('g-local').querySelector('span').textContent=con?'acesso deste aparelho':'ou use o acesso local neste aparelho';
-  el('g-local').querySelector('p').textContent=cria?'Escolha um usuário e uma senha. Maiúsculas e minúsculas fazem diferença.':'Entre com o usuário e a senha deste aparelho.';
+  el('g-local').querySelector('p').textContent=cria?'Escolha um usuário e uma senha. Maiúsculas e minúsculas fazem diferença.'+(S.lock?' O novo acesso substitui o que você criou antes; a planilha ainda está vazia.':''):'Entre com o usuário e a senha deste aparelho.';
   mostra(p2.closest('.pw')||p2,cria);if(!cria)p2.value='';
   el('lkp').placeholder=cria?'Senha (mín. 6 caracteres)':'Senha';
   el('lkp').autocomplete=cria?'new-password':'current-password';
@@ -159,6 +160,8 @@ function pinta(){
 }
 /* O app reescreve o cartão ao trocar de estado; aí, e só aí, a tela é montada de novo. */
 new MutationObserver(monta).observe(card,{childList:true});
+/* a primeira tela foi desenhada antes deste arquivo chegar */
+if(!lk.hidden&&S.lock){LKM='';lockCheck()}
 monta();
 iniciar().catch(function(){});
 })();
