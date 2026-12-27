@@ -165,32 +165,3 @@ if(!lk.hidden&&S.lock){LKM='';lockCheck()}
 monta();
 iniciar().catch(function(){});
 })();
-
-/* Logos dos bancos */
-(function(){
-var bancos=[['nubank','nubank.com.br'],['itau','itau.com.br'],['bradesco','bradesco.com.br'],['santander','santander.com.br'],['banco do brasil','bb.com.br'],['caixa economica','caixa.gov.br'],['banco inter','bancointer.com.br'],['c6 bank','c6bank.com.br'],['picpay','picpay.com'],['mercado pago','mercadopago.com.br'],['pagbank','pagbank.com.br'],['pagseguro','pagseguro.uol.com.br'],['neon','neon.com.br'],['banco next','next.me'],['banco original','original.com.br'],['safra','safra.com.br'],['sicoob','sicoob.com.br'],['sicredi','sicredi.com.br'],['xp investimentos','xpi.com.br'],['btg','btgpactual.com'],['stone','stone.com.br'],['infinitepay','infinitepay.io'],['will bank','willbank.com.br'],['banco pan','bancopan.com.br'],['banrisul','banrisul.com.br'],['banco bv','bv.com.br'],['daycoval','daycoval.com.br'],['ame digital','amedigital.com'],['recargapay','recargapay.com.br'],['99pay','99app.com'],['visa','visa.com.br'],['mastercard','mastercard.com.br']];
-function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function aplicar(){
-var els=document.querySelectorAll('h1,h2,h3,h4,strong,b,span,div,td,li');
-for(var i=0;i<els.length;i++){
-var el=els[i];
-if(el.dataset.bancoLogo||el.children.length>2)continue;
-var txt=(el.textContent||'').trim();
-if(txt.length<3||txt.length>42)continue;
-var n=norm(txt);
-for(var j=0;j<bancos.length;j++){
-if(n.indexOf(bancos[j][0])>=0){
-el.dataset.bancoLogo='1';
-var img=document.createElement('img');
-img.src='https://www.google.com/s2/favicons?domain='+bancos[j][1]+'&sz=128';
-img.alt=bancos[j][0];
-img.loading='lazy';
-img.style.cssText='width:30px;height:30px;object-fit:contain;border-radius:9px;background:#fff;padding:3px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.18);vertical-align:middle;margin-right:9px';
-el.insertBefore(img,el.firstChild);
-break;
-}
-}
-}
-}
-setInterval(aplicar,900);
-})();
