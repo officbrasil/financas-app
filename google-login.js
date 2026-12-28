@@ -164,4 +164,60 @@ new MutationObserver(monta).observe(card,{childList:true});
 if(!lk.hidden&&S.lock){LKM='';lockCheck()}
 monta();
 iniciar().catch(function(){});
+
+
+var VINC='fin-conta-vinculo-v1',PEND='fin-conta-vinculo-pendente';
+function lerV(){try{return JSON.parse(localStorage.getItem(VINC)||'{}')}catch(e){return{}}}
+function gravaV(v){try{localStorage.setItem(VINC,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function ident(p){return usuario&&usuario.identities?usuario.identities.filter(function(i){return i.provider===p})[0]:null}
+function quem(p){var i=ident(p),v=lerV()[p];return (i&&i.identity_data&&(i.identity_data.email||i.identity_data.user_name))||(v&&v.quem)||(i?usuario.email:null)||null}
+function registra(p){var v=lerV();v[p]={quem:quem(p)||(usuario&&usuario.email)||NOME[p],em:new Date().toISOString()};gravaV(v);try{localStorage.removeItem(PEND)}catch(e){}}
+async function vincular(p){
+  if(!confirm('Vincular conta '+NOME[p]+' a este acesso?\n\nVocê confirma a propriedade entrando na sua conta '+NOME[p]+'. Vincular NÃO migra, copia nem apaga dados automaticamente: os dados continuam neste aparelho, protegidos pelo acesso local. Depois de vincular, saia e entre de novo para conferir os mesmos dados.'))return;
+  await iniciar();
+  if(ident(p)){registra(p);alert('Conta '+NOME[p]+' vinculada: '+(quem(p)||''));abreConta();return}
+  try{localStorage.setItem(PEND,p)}catch(e){}
+  var volta=location.origin+location.pathname+'?vinculo='+p,r=null;
+  if(usuario&&sb.auth.linkIdentity){r=await sb.auth.linkIdentity({provider:p,options:{redirectTo:volta}});if(!r.error)return}
+  r=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:volta}});
+  if(r.error){try{localStorage.removeItem(PEND)}catch(e){}alert('Não foi possível vincular '+NOME[p]+': '+r.error.message)}
+}
+async function desvincular(p){
+  if(!confirm('Desvincular conta '+NOME[p]+'?\n\nOs dados deste aparelho NÃO serão apagados nem migrados. Você continuará entrando com o acesso local.'))return;
+  var v=lerV();delete v[p];gravaV(v);
+  await iniciar();var i=ident(p);
+  if(i&&usuario.identities.length>1&&sb.auth.unlinkIdentity)await sb.auth.unlinkIdentity(i);
+  else if(i){await sb.auth.signOut();usuario=null;if(el('g-wrap'))pinta()}
+  alert('Conta '+NOME[p]+' desvinculada. Os dados locais foram mantidos.');abreConta();
+}
+function linhaConta(p){
+  var q=quem(p),bt='width:100%;padding:12px;border-radius:10px;border:1px solid #8886;background:transparent;color:inherit;font:inherit;cursor:pointer';
+  return '<div style="border:1px solid #8884;border-radius:12px;padding:12px;margin:10px 0"><b>'+NOME[p]+'</b><p>'+(q?'Vinculada: '+esc(q):'Não vinculada')+'</p>'+(q?'<button data-desv="'+p+'" style="'+bt+'">Desvincular '+NOME[p]+'</button>':'<button data-vinc="'+p+'" style="'+bt+'">Vincular conta '+NOME[p]+'</button>')+'</div>';
+}
+async function abreConta(){
+  await iniciar().catch(function(){});
+  var old=el('fin-conta');if(old)old.remove();
+  var o=document.createElement('div');o.id='fin-conta';
+  o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML='<div role="dialog" aria-label="Conta" style="background:var(--card,#fff);color:var(--tx,#111);max-width:440px;width:100%;max-height:90vh;overflow:auto;border-radius:16px;padding:20px;font:inherit"><h3 style="margin:0 0 8px">Conta</h3><p>Vincule sua conta Google ou GitHub a este acesso já logado. Vincular confirma a propriedade da conta e <b>não migra nem apaga dados automaticamente</b>: os dados continuam neste aparelho, protegidos pelo acesso local.</p>'+linhaConta('google')+linhaConta('github')+'<p>Depois de vincular, toque em <b>Sair</b> e entre de novo (Sai/Entra) para conferir que os mesmos dados continuam aqui.</p><button id="fin-conta-fechar" style="width:100%;padding:12px;border-radius:10px;border:1px solid #8886;background:transparent;color:inherit;font:inherit;cursor:pointer">Fechar</button></div>';
+  document.body.appendChild(o);
+  o.querySelector('#fin-conta-fechar').onclick=function(){o.remove()};
+  o.addEventListener('click',function(e){if(e.target===o)o.remove()});
+  o.querySelectorAll('[data-vinc]').forEach(function(b){b.onclick=function(){vincular(b.dataset.vinc)}});
+  o.querySelectorAll('[data-desv]').forEach(function(b){b.onclick=function(){desvincular(b.dataset.desv)}});
+}
+function injetaConta(){
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.trim()==='Versão 7.23')b.textContent='Versão 7.24';
+    if(b.textContent.indexOf('Backup e restauração')>-1&&b.parentNode&&!b.parentNode.querySelector('#fin-conta-btn')){
+      var n=document.createElement('button');n.id='fin-conta-btn';n.className=b.className;n.textContent='Conta — vincular Google/GitHub';n.onclick=abreConta;b.parentNode.insertBefore(n,b);
+    }
+  });
+  var pend=null;try{pend=localStorage.getItem(PEND)}catch(e){}
+  if(pend&&usuario&&ident(pend)){registra(pend);try{var u=new URL(location.href);u.searchParams.delete('vinculo');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}alert('Conta '+NOME[pend]+' vinculada: '+(quem(pend)||'')+'. Entre com o acesso local e confira em Ações → Conta; depois faça Sai/Entra para validar os mesmos dados.')}
+}
+var contaT=null;
+new MutationObserver(function(){clearTimeout(contaT);contaT=setTimeout(injetaConta,250)}).observe(document.body,{childList:true,subtree:true});
+injetaConta();
 })();
